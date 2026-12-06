@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cy5a1crj2qdhq"]
+
+[ext_resource type="Script" uid="uid://dwe46vfwa50qm" path="res://scripts/TablonFragil.gd" id="1_chr6x"]
+[ext_resource type="Texture2D" uid="uid://d3rbqg7s2obt0" path="res://recursos/tiles_parkour_extra.png" id="2_vgdgb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apsbx"]
+size = Vector2(161, 43)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wlarf"]
+size = Vector2(163, 47)
+
+[node name="TablonFragil" type="AnimatableBody2D" unique_id=2033908485]
+script = ExtResource("1_chr6x")
+region_sana = Rect2(37.779, 1339.83, 643.431, 173.149)
+region_agrietada = Rect2(711.393, 1325.177, 626.615, 201.303)
+region_rota = Rect2(1372.168, 1316.645, 637.506, 236.929)
+
+[node name="SpriteTabla" type="Sprite2D" parent="." unique_id=1037822795]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_vgdgb")
+region_enabled = true
+region_rect = Rect2(37.779, 1339.83, 643.431, 173.149)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2144373050]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_apsbx")
+
+[node name="Detector de pisada" type="Area2D" parent="." unique_id=1218729320]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector de pisada" unique_id=745210811]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_wlarf")

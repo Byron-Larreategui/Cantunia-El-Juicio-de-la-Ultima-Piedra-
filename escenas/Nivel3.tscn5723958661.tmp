@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://n8s4uuumvcu5"]
+
+[ext_resource type="Script" uid="uid://r1ikqcn6a8lg" path="res://scripts/Nivel3.gd" id="1_eipjk"]
+[ext_resource type="PackedScene" uid="uid://bps1m4m84o61l" path="res://escenas/Cantuna.tscn" id="2_5qqb4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apsbx"]
+size = Vector2(205.5, 38)
+
+[node name="Node2D" type="Node2D" unique_id=2136667760]
+script = ExtResource("1_eipjk")
+
+[node name="BtnGanar" type="Button" parent="." unique_id=221690928]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Completar Nivel 3"
+metadata/_edit_use_anchors_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=709517727]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1623967364]
+position = Vector2(66.25, 53)
+shape = SubResource("RectangleShape2D_apsbx")
+
+[node name="Cantuna" parent="." unique_id=1008377356 instance=ExtResource("2_5qqb4")]
+
+[connection signal="pressed" from="BtnGanar" to="." method="_on_btn_ganar_pressed"]

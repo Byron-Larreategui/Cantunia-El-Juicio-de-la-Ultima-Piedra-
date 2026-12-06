@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://h4fft0r0gx8i"]
+
+[ext_resource type="Script" uid="uid://bl7lk1qnio4gd" path="res://scripts/SelectorNiveles.gd" id="1_md1c5"]
+
+[node name="Control" type="Control" unique_id=274014389]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_md1c5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1369829272]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.050980393, 0.105882354, 0.16470589, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=328472745]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -87.5
+offset_top = 71.0
+offset_right = 87.5
+offset_bottom = 94.0
+grow_horizontal = 2
+text = "SELECCIONA UN NIVEL"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=409786425]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -22.0
+offset_right = 20.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BtnNivel1" type="Button" parent="VBoxContainer" unique_id=349533506]
+layout_mode = 2
+text = "Nivel 1"
+
+[node name="BtnNivel2" type="Button" parent="VBoxContainer" unique_id=749320143]
+layout_mode = 2
+text = "Nivel 2"
+
+[node name="BtnNivel3" type="Button" parent="VBoxContainer" unique_id=2079943452]
+layout_mode = 2
+text = "Nivel 3"
+
+[node name="BtnVolver" type="Button" parent="." unique_id=1605955358]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -73.0
+offset_right = -39.0
+offset_bottom = -42.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Volver"
+
+[connection signal="pressed" from="VBoxContainer/BtnNivel1" to="." method="_on_btn_nivel_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnNivel2" to="." method="_on_btn_nivel_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnNivel3" to="." method="_on_btn_nivel_3_pressed"]
+[connection signal="pressed" from="BtnVolver" to="." method="_on_btn_volver_pressed"]

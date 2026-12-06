@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cqwggkphxhmy6"]
+
+[ext_resource type="Script" uid="uid://dt7smsur6wu5g" path="res://scripts/Menuprincipal.gd" id="1_7pspv"]
+
+[node name="Control" type="Control" unique_id=332754928]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7pspv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1850997346]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.050980393, 0.105882354, 0.16470589, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=565381051]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -142.5
+offset_top = 185.0
+offset_right = 142.5
+offset_bottom = 208.0
+grow_horizontal = 2
+text = "Cantuña: El Juicio de la Ultima Piedra"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1639199192]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BtnJugar" type="Button" parent="VBoxContainer" unique_id=945626362]
+layout_mode = 2
+text = "Jugar"
+
+[node name="BtnNiveles" type="Button" parent="VBoxContainer" unique_id=1099451377]
+layout_mode = 2
+text = "Niveles"
+
+[node name="BtnCreditos" type="Button" parent="VBoxContainer" unique_id=1946489362]
+layout_mode = 2
+text = "Creditos"
+
+[connection signal="pressed" from="VBoxContainer/BtnJugar" to="." method="_on_btn_jugar_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnNiveles" to="." method="_on_btn_niveles_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnCreditos" to="." method="_on_btn_creditos_pressed"]

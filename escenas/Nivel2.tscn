@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cdaanqygndnl1"]
+
+[ext_resource type="Script" uid="uid://cs8uxq5m6jys2" path="res://scripts/Nivel2.gd" id="1_21sti"]
+
+[node name="Node2D" type="Node2D" unique_id=35519048]
+script = ExtResource("1_21sti")
+
+[node name="BtnGanar" type="Button" parent="." unique_id=461273815]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Completar Nivel 2"
+
+[connection signal="pressed" from="BtnGanar" to="." method="_on_btn_ganar_pressed"]
