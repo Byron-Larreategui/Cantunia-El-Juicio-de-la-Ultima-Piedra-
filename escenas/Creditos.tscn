@@ -35,10 +35,11 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "CRÉDITOS
 
-Desarrollado por: [Nombres de tu equipo]
+Desarrollado por: Byron Larreategui, Stephanie Franco, Kristel Salazar y Sebastián Balón
 Basado en la leyenda ecuatoriana: Cantuña y el atrio de San Francisco
 Evento: PyWeekend 19na. Edición - ESPOL
-Recursos gráficos y sonoros: [Arte propio / Creative Commons]"
+Recursos gráficos: Arte pixel art original generado con IA (Google Gemini) y editado por el equipo
+Motor de desarrollo: Godot Engine 4 (Licencia MIT)"
 
 [node name="BtnVolver" type="Button" parent="." unique_id=830521222]
 layout_mode = 1
