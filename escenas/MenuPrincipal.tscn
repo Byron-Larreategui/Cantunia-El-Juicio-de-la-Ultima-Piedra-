@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cqwggkphxhmy6"]
 
 [ext_resource type="Script" uid="uid://dt7smsur6wu5g" path="res://scripts/Menuprincipal.gd" id="1_7pspv"]
+[ext_resource type="AudioStream" uid="uid://p55j7xj803td" path="res://recursos/audios/Musicamenu.mp3" id="2_3bfcq"]
 
 [node name="Control" type="Control" unique_id=332754928]
 layout_mode = 3
@@ -62,6 +63,10 @@ text = "Niveles"
 [node name="BtnCreditos" type="Button" parent="VBoxContainer" unique_id=1946489362]
 layout_mode = 2
 text = "Creditos"
+
+[node name="MusicaMenu" type="AudioStreamPlayer" parent="." unique_id=895937835]
+stream = ExtResource("2_3bfcq")
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/BtnJugar" to="." method="_on_btn_jugar_pressed"]
 [connection signal="pressed" from="VBoxContainer/BtnNiveles" to="." method="_on_btn_niveles_pressed"]

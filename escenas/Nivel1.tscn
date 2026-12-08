@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://yyucxftle82s" path="res://scripts/Escalera.gd" id="9_2tv62"]
 [ext_resource type="Texture2D" uid="uid://cvs1wgx1y7hwn" path="res://recursos/albañil.png.png" id="10_qoevf"]
 [ext_resource type="Texture2D" uid="uid://bi5hy176o2ayh" path="res://recursos/diablo_idle.png" id="12_xx8jk"]
+[ext_resource type="AudioStream" uid="uid://dwdewojow2xu7" path="res://recursos/audios/dialogos.mp3" id="13_8nem2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2tv62"]
 load_path = "res://.godot/imported/fondo_quito_3.jpeg-22151e858641932cdfc481cbc40d6c64.ctex"
@@ -327,3 +328,6 @@ flip_h = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaDiablo" unique_id=1182458039]
 position = Vector2(5939, 312)
 shape = SubResource("RectangleShape2D_uljec")
+
+[node name="AudioDialogo" type="AudioStreamPlayer" parent="." unique_id=1776601144]
+stream = ExtResource("13_8nem2")

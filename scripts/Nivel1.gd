@@ -50,6 +50,7 @@ var caracteres_mostrados: float = 0.0
 @onready var zona_albanil: Area2D = $ZonaAlbanil
 @onready var zona_letrero: Area2D = $ZonaLetrero
 @onready var zona_diablo: Area2D = $ZonaDiablo
+@onready var audio_dialogo: AudioStreamPlayer = $AudioDialogo
 
 func _ready() -> void:
 	caja_dialogo.visible = false
@@ -59,7 +60,7 @@ func _ready() -> void:
 	zona_letrero.body_entered.connect(_on_zona_letrero_body_entered)
 	zona_diablo.body_entered.connect(_on_zona_diablo_body_entered)
 
-# 2. Escribe letra por letra y solo parpadea la flecha cuando termina la frase
+# 2. Escribe letra por letra con audio sincronizado y parpadea la flecha al terminar
 func _process(delta: float) -> void:
 	if not dialogo_activo:
 		return
@@ -71,8 +72,11 @@ func _process(delta: float) -> void:
 		if int(caracteres_mostrados) >= total_caracteres and total_caracteres > 0:
 			texto_dialogo.visible_characters = -1
 			escribiendo = false
+			audio_dialogo.stop()
 		else:
 			texto_dialogo.visible_characters = int(caracteres_mostrados)
+			if not audio_dialogo.playing:
+				audio_dialogo.play()
 
 		flecha_continuar.visible = false
 	else:
@@ -137,6 +141,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			dialogo_activo = false
 			caja_dialogo.visible = false
 			flecha_continuar.visible = false
+			audio_dialogo.stop()
 
 			# Si terminó el diálogo del Diablo, completa el Nivel 1 y desbloquea el Nivel 2
 			if dialogos_actuales == dialogos_diablo:
