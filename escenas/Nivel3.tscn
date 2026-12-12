@@ -1,26 +1,606 @@
 [gd_scene format=3 uid="uid://n8s4uuumvcu5"]
 
-[ext_resource type="Script" uid="uid://r1ikqcn6a8lg" path="res://scripts/Nivel3.gd" id="1_eipjk"]
 [ext_resource type="PackedScene" uid="uid://bps1m4m84o61l" path="res://escenas/Cantuna.tscn" id="2_5qqb4"]
+[ext_resource type="Texture2D" uid="uid://lla8md2my4ic" path="res://recursos/parkourInfierno.png" id="2_qcc00"]
+[ext_resource type="Texture2D" uid="uid://b2g3mw34dy81o" path="res://recursos/fondo_infierno.jpeg" id="2_quavw"]
+[ext_resource type="Script" uid="uid://gb6l8bq4cred" path="res://escenas/diablo.gd" id="3_7dg6k"]
+[ext_resource type="Texture2D" uid="uid://haq6xact0mc6" path="res://recursos/diablo_animated2.png" id="3_rw6h5"]
+[ext_resource type="PackedScene" uid="uid://b6sl6dpdgjq5s" path="res://escenas/diablito.tscn" id="4_1cc7l"]
+[ext_resource type="Script" uid="uid://wwqdk1rftdfi" path="res://escenas/dialogo_pelea.gd" id="4_rw6h5"]
+[ext_resource type="Texture2D" uid="uid://bu3jdxjnhxtm6" path="res://recursos/diablo_esperando.png" id="5_1cc7l"]
+[ext_resource type="Texture2D" uid="uid://ctws3hy8wmcc2" path="res://recursos/diablo_herido.png" id="6_rg13q"]
+[ext_resource type="Texture2D" uid="uid://bfwfop5tivxan" path="res://recursos/diablo_muerto.png" id="7_qcc00"]
+[ext_resource type="Texture2D" uid="uid://m1b564gsyh30" path="res://recursos/marco_dialogo.jpeg" id="9_4p3ul"]
+[ext_resource type="Script" uid="uid://c5qi7klikh3t3" path="res://escenas/hud_vida.gd" id="11_rg13q"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_apsbx"]
-size = Vector2(205.5, 38)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fodwh"]
+size = Vector2(728.6757, 129.41037)
 
-[node name="Node2D" type="Node2D" unique_id=2136667760]
-script = ExtResource("1_eipjk")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wikgl"]
+size = Vector2(88.21878, 11.834946)
 
-[node name="BtnGanar" type="Button" parent="." unique_id=221690928]
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Completar Nivel 3"
-metadata/_edit_use_anchors_ = true
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k7y60"]
+size = Vector2(390.3365, 125.572815)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=709517727]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2p6x1"]
+size = Vector2(115.4267, 16.747581)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1623967364]
-position = Vector2(66.25, 53)
-shape = SubResource("RectangleShape2D_apsbx")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vg84j"]
+size = Vector2(71.78265, 13.699005)
 
-[node name="Cantuna" parent="." unique_id=1008377356 instance=ExtResource("2_5qqb4")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8fsx"]
+size = Vector2(123.28581, 21.58496)
 
-[connection signal="pressed" from="BtnGanar" to="." method="_on_btn_ganar_pressed"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lsfb6"]
+size = Vector2(116.25113, 18.936893)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_in78c"]
+size = Vector2(96.463684, 10.000076)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_js17a"]
+size = Vector2(54.468567, 15.563095)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xskop"]
+size = Vector2(76.05793, 10.592224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aldre"]
+size = Vector2(186.69086, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8q0gn"]
+size = Vector2(115.426575, 12.427219)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vmm8"]
+size = Vector2(62.76648, 12.427139)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3e0xe"]
+size = Vector2(274.52097, 17.961021)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xs5f3"]
+size = Vector2(195.93883, 44.6819)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmuco"]
+size = Vector2(72.500854, 15.563103)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugm61"]
+size = Vector2(152.92548, 20.298096)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_127se"]
+size = Vector2(115.53296, 19.94175)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_fodwh"]
+a = Vector2(436.97266, -160.31067)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hx31m"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(0, 154, 142, 154)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhmpy"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(142, 154, 142, 154)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8p28"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(284, 154, 142, 154)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0nfu"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(426, 154, 142, 154)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlvnc"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(592, 154, 148, 154)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_034hs"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(740, 154, 148, 154)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4p3ul"]
+atlas = ExtResource("5_1cc7l")
+region = Rect2(0, 0, 191, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lw62f"]
+atlas = ExtResource("5_1cc7l")
+region = Rect2(191, 0, 191, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8is05"]
+atlas = ExtResource("5_1cc7l")
+region = Rect2(382, 0, 191, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwbjm"]
+atlas = ExtResource("5_1cc7l")
+region = Rect2(573, 0, 191, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mo3s"]
+atlas = ExtResource("5_1cc7l")
+region = Rect2(764, 0, 191, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5etck"]
+atlas = ExtResource("6_rg13q")
+region = Rect2(0, 0, 187, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhymj"]
+atlas = ExtResource("6_rg13q")
+region = Rect2(187, 0, 187, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdkf4"]
+atlas = ExtResource("6_rg13q")
+region = Rect2(374, 0, 187, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cx05"]
+atlas = ExtResource("6_rg13q")
+region = Rect2(561, 0, 187, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npuoa"]
+atlas = ExtResource("6_rg13q")
+region = Rect2(748, 0, 187, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxvcu"]
+atlas = ExtResource("7_qcc00")
+region = Rect2(0, 0, 199, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfuse"]
+atlas = ExtResource("7_qcc00")
+region = Rect2(199, 0, 199, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ux4w7"]
+atlas = ExtResource("7_qcc00")
+region = Rect2(398, 0, 199, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwgux"]
+atlas = ExtResource("7_qcc00")
+region = Rect2(597, 0, 199, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22c8h"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(0, 0, 128, 146)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6x45"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(128, 0, 128, 146)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qek84"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(256, 0, 128, 146)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dg6k"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(384, 0, 128, 146)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cc7l"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(512, 0, 128, 146)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rg13q"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(640, 0, 128, 146)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcc00"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(768, 0, 128, 146)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gau8s"]
+atlas = ExtResource("3_rw6h5")
+region = Rect2(896, 0, 128, 146)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2p6x1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hx31m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhmpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8p28")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0nfu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlvnc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_034hs")
+}],
+"loop": 0,
+"name": &"atacando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4p3ul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lw62f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8is05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwbjm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mo3s")
+}],
+"loop": 0,
+"name": &"esperando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5etck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhymj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdkf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cx05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npuoa")
+}],
+"loop": 0,
+"name": &"herido",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_rxvcu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfuse")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ux4w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwgux")
+}],
+"loop": 0,
+"name": &"muriendo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22c8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6x45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qek84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dg6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1cc7l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rg13q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcc00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gau8s")
+}],
+"loop": 0,
+"name": &"quieto",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fodwh"]
+radius = 41.0
+height = 140.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rg13q"]
+bg_color = Color(0.7851408, 0.54694676, 0.17262295, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.78431374, 0.30980393, 0.14117648, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7y60"]
+bg_color = Color(0.8316997, 0.66112375, 0.53184056, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.6929694, 0.5116646, 0.038244117, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hx31m"]
+bg_color = Color(0.7882353, 0.12156863, 0.1764706, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.36078432, 0.16862746, 0.15294118, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2p6x1"]
+bg_color = Color(1, 0.41647902, 0.4274952, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8627451, 0.14901961, 0.11764706, 1)
+border_blend = true
+
+[node name="Node2D" type="Node2D" unique_id=808896473]
+position = Vector2(162, -7)
+metadata/_edit_vertical_guides_ = [244.0]
+
+[node name="fondoArena" type="Sprite2D" parent="." unique_id=1913001280]
+position = Vector2(399.99997, 361.99997)
+rotation = 3.1415927
+scale = Vector2(1.7015083, -1.3006288)
+texture = ExtResource("2_quavw")
+region_enabled = true
+region_rect = Rect2(4.165039, 1.4231873, 731.83496, 546.40845)
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="fondoArena" unique_id=920854968]
+position = Vector2(19.394558, 1.5377434)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fondoArena/StaticBody2D" unique_id=427697930]
+position = Vector2(-7.05249, 206.05417)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_fodwh")
+
+[node name="fondoParkour" type="Sprite2D" parent="." unique_id=713920362]
+position = Vector2(1746.9999, 287)
+scale = Vector2(1.4199219, 0.8417969)
+texture = ExtResource("2_qcc00")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="fondoParkour" unique_id=622100535]
+position = Vector2(418.83426, -142.91263)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=319710552]
+position = Vector2(-608.05164, 325.8883)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_wikgl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1160823851]
+position = Vector2(-750.2737, 521.9417)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_k7y60")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1703979044]
+position = Vector2(-479.021, 429.0631)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_2p6x1")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1694816450]
+position = Vector2(-392.0653, 527.5194)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_vg84j")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1322161346]
+position = Vector2(-368.7339, 282.48914)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_d8fsx")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=580320675]
+position = Vector2(-171.90344, 493.83252)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_lsfb6")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=547807318]
+position = Vector2(-495.92273, 192.59215)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_in78c")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1367383129]
+position = Vector2(-424.63208, 171.1699)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_js17a")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1150239626]
+position = Vector2(-228.48315, 167.44176)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_xskop")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1008653946]
+position = Vector2(-316.77856, 64.62129)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_aldre")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1608390565]
+position = Vector2(-90.69238, 90.7184)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_8q0gn")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1670066766]
+position = Vector2(-199.57654, 22.368866)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_3vmm8")
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=876907176]
+position = Vector2(-772.8141, 233.0053)
+rotation = -0.34906578
+scale = Vector2(1.0000004, 1.0000001)
+shape = SubResource("RectangleShape2D_3e0xe")
+
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=265579454]
+position = Vector2(-25.911621, 304.72968)
+rotation = -0.08726643
+scale = Vector2(1.0000004, 0.99999994)
+shape = SubResource("RectangleShape2D_xs5f3")
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=798795761]
+position = Vector2(-122.82068, -33.55336)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_gmuco")
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=36913917]
+position = Vector2(1.7427979, 32.292618)
+rotation = 0.034906574
+scale = Vector2(1.0000001, 1)
+shape = SubResource("RectangleShape2D_ugm61")
+
+[node name="CollisionShape2D17" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=1150792273]
+position = Vector2(84.92114, -21.12622)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_127se")
+
+[node name="CollisionShape2D18" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=2125564705]
+position = Vector2(-413.06287, 151.61165)
+scale = Vector2(1.0000001, 1)
+shape = SubResource("SegmentShape2D_fodwh")
+
+[node name="Cantuna" parent="." unique_id=1008377356 node_paths=PackedStringArray("diablo") groups=["Cantuna"] instance=ExtResource("2_5qqb4")]
+position = Vector2(291.99997, 532)
+tiempo_invulnerable = 0.3
+diablo = NodePath("../Diablo")
+
+[node name="Camera2D2" type="Camera2D" parent="Cantuna" unique_id=1998986596]
+position = Vector2(-38, -1314)
+limit_left = 306
+limit_top = 4
+limit_right = 856
+limit_bottom = 654
+position_smoothing_enabled = true
+
+[node name="Diablo" type="CharacterBody2D" parent="." unique_id=2037521360 node_paths=PackedStringArray("cantuna", "punto_spawn")]
+position = Vector2(159, 93)
+script = ExtResource("3_7dg6k")
+escena_diablito = ExtResource("4_1cc7l")
+cantuna = NodePath("../Cantuna")
+punto_spawn = NodePath("PuntoSpawn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Diablo" unique_id=530043657]
+position = Vector2(646, 391)
+sprite_frames = SubResource("SpriteFrames_2p6x1")
+animation = &"muriendo"
+frame = 3
+frame_progress = 1.0
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Diablo" unique_id=1704988524]
+position = Vector2(637, 388)
+shape = SubResource("CapsuleShape2D_fodwh")
+
+[node name="PuntoSpawn" type="Marker2D" parent="Diablo" unique_id=906207487]
+position = Vector2(634, 391)
+
+[node name="DialogoPelea" type="CanvasLayer" parent="." unique_id=1828621258]
+script = ExtResource("4_rw6h5")
+
+[node name="MarcoDialogo" type="NinePatchRect" parent="DialogoPelea" unique_id=699032054]
+offset_left = 264.0
+offset_top = 91.0
+offset_right = 849.0
+offset_bottom = 257.0
+texture = ExtResource("9_4p3ul")
+
+[node name="TextoDialogo" type="RichTextLabel" parent="DialogoPelea/MarcoDialogo" unique_id=226516754]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 42.0
+offset_right = 528.0
+offset_bottom = 142.0
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+scroll_active = false
+
+[node name="FlechaContinuar" type="Label" parent="DialogoPelea/MarcoDialogo" unique_id=2114187409]
+layout_mode = 0
+offset_left = 518.0
+offset_top = 104.0
+offset_right = 538.0
+offset_bottom = 140.0
+text = "▼"
+
+[node name="HUDVida" type="CanvasLayer" parent="." unique_id=40990880 node_paths=PackedStringArray("cantuna", "diablo")]
+script = ExtResource("11_rg13q")
+cantuna = NodePath("../Cantuna")
+diablo = NodePath("../Diablo")
+
+[node name="BarraVidaCantuna" type="ProgressBar" parent="HUDVida" unique_id=1400805249]
+offset_left = 6.0
+offset_top = 50.0
+offset_right = 156.0
+offset_bottom = 77.0
+theme_override_styles/background = SubResource("StyleBoxFlat_rg13q")
+
+[node name="textCantuna" type="TextEdit" parent="HUDVida/BarraVidaCantuna" unique_id=1793735148]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -39.0
+offset_right = 108.0
+offset_bottom = -10.0
+theme_override_colors/search_result_color = Color(0.6692105, 0.33429298, 0.40278292, 1)
+theme_override_colors/background_color = Color(0.7963088, 0.43669784, 0.20230997, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_k7y60")
+text = "Cantuña"
+
+[node name="BarraVidaDiablo" type="ProgressBar" parent="HUDVida" unique_id=644591607]
+offset_left = 959.0
+offset_top = 49.0
+offset_right = 1107.0
+offset_bottom = 76.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hx31m")
+
+[node name="textDiablo" type="TextEdit" parent="HUDVida/BarraVidaDiablo" unique_id=935669378]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -38.0
+offset_right = 110.0
+offset_bottom = -8.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_2p6x1")
+text = "Diablo"
+
+[node name="LabelAtacarAhora" type="Label" parent="HUDVida" unique_id=703208154]
+offset_left = 437.0
+offset_top = 117.0
+offset_right = 681.0
+offset_bottom = 159.0
+theme_override_font_sizes/font_size = 30
+text = "¡ATACAR AHORA!"
+
+[node name="PanelDerrota" type="ColorRect" parent="HUDVida" unique_id=1476219124]
+visible = false
+offset_left = -48.0
+offset_right = 1183.0
+offset_bottom = 707.0
+color = Color(0.5529412, 0, 0.03529412, 0.78431374)
+
+[node name="Label" type="Label" parent="HUDVida/PanelDerrota" unique_id=555953598]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 320.0
+offset_right = 1240.0
+offset_bottom = 394.0
+theme_override_font_sizes/font_size = 40
+text = "El diablo ganó, ahora el alma de Cantuña le pertenece"
+
+[node name="PanelVictoria" type="ColorRect" parent="HUDVida" unique_id=1148830583]
+modulate = Color(0.30588236, 0.8156863, 0.21960784, 0.7647059)
+offset_left = -59.0
+offset_top = 7.0
+offset_right = 1162.0
+offset_bottom = 707.0
+
+[node name="LabelVictoria" type="Label" parent="HUDVida/PanelVictoria" unique_id=1688885539]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 82.0
+offset_top = 266.0
+offset_right = 1062.0
+offset_bottom = 395.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Ganaste!, haz vencido al diablo
+  ahora escapa del infierno y vuelve al mundo"
+
+[connection signal="dialogo_terminado" from="DialogoPelea" to="Cantuna" method="_on_dialogo_pelea_dialogo_terminado"]
+[connection signal="dialogo_terminado" from="DialogoPelea" to="Diablo" method="_on_dialogo_pelea_dialogo_terminado"]

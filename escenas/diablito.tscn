@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://b6sl6dpdgjq5s"]
+
+[ext_resource type="Script" uid="uid://pqwh85s4337j" path="res://diablito.gd" id="1_sdwhl"]
+[ext_resource type="Texture2D" uid="uid://ce4hywh8ryoof" path="res://recursos/diablito.png" id="2_5o240"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aquho"]
+atlas = ExtResource("2_5o240")
+region = Rect2(0, 210, 151, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovamf"]
+atlas = ExtResource("2_5o240")
+region = Rect2(142, 210, 142, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7usas"]
+atlas = ExtResource("2_5o240")
+region = Rect2(284, 210, 142, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40qyg"]
+atlas = ExtResource("2_5o240")
+region = Rect2(414, 210, 138, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4a2p"]
+atlas = ExtResource("2_5o240")
+region = Rect2(520, 210, 130, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swjkb"]
+atlas = ExtResource("2_5o240")
+region = Rect2(650, 210, 130, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pteos"]
+atlas = ExtResource("2_5o240")
+region = Rect2(780, 210, 130, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1xrj"]
+atlas = ExtResource("2_5o240")
+region = Rect2(904, 204, 113, 204)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibw67"]
+atlas = ExtResource("2_5o240")
+region = Rect2(0, 585, 140, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2u64"]
+atlas = ExtResource("2_5o240")
+region = Rect2(140, 585, 140, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur2dh"]
+atlas = ExtResource("2_5o240")
+region = Rect2(280, 585, 140, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf5mc"]
+atlas = ExtResource("2_5o240")
+region = Rect2(420, 585, 140, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4s1c3"]
+atlas = ExtResource("2_5o240")
+region = Rect2(560, 585, 140, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isli2"]
+atlas = ExtResource("2_5o240")
+region = Rect2(700, 585, 140, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxjdt"]
+atlas = ExtResource("2_5o240")
+region = Rect2(840, 585, 140, 195)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fodwh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aquho")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovamf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7usas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40qyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4a2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swjkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pteos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1xrj")
+}],
+"loop": 1,
+"name": &"corriendo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibw67")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2u64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur2dh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf5mc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4s1c3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isli2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxjdt")
+}],
+"loop": 0,
+"name": &"muriendo",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fodwh"]
+size = Vector2(73, 69.25)
+
+[node name="Diablito" type="Area2D" unique_id=599964450]
+script = ExtResource("1_sdwhl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1873681347]
+position = Vector2(-35, 4)
+scale = Vector2(0.67692304, 0.40238106)
+sprite_frames = SubResource("SpriteFrames_fodwh")
+animation = &"corriendo"
+frame_progress = 0.08479317
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1369580991]
+position = Vector2(-39, 9)
+shape = SubResource("RectangleShape2D_fodwh")

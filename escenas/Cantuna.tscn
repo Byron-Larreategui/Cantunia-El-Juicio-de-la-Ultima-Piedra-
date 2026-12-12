@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dhvp2uechjp" path="res://recursos/cantuna/cantuna acciones.png" id="2_fqi66"]
 [ext_resource type="Texture2D" uid="uid://dh12cnxouu4nm" path="res://recursos/cantuna/Cantuna actualizado.png" id="3_efas8"]
 [ext_resource type="Texture2D" uid="uid://ccngf1amjwfrm" path="res://recursos/cantuna/cantuna correr.png" id="4_fqi66"]
+[ext_resource type="Texture2D" uid="uid://b638gdt1nvofs" path="res://recursos/cantunamuriendo.png" id="5_v55nu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0vnm1"]
 radius = 18.0
@@ -152,6 +153,34 @@ region = Rect2(1664, 0, 416, 416)
 [sub_resource type="AtlasTexture" id="AtlasTexture_qqg50"]
 atlas = ExtResource("2_fqi66")
 region = Rect2(2080, 0, 416, 416)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry0o3"]
+atlas = ExtResource("5_v55nu")
+region = Rect2(0, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ll5i0"]
+atlas = ExtResource("5_v55nu")
+region = Rect2(256, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf31a"]
+atlas = ExtResource("5_v55nu")
+region = Rect2(512, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swsnd"]
+atlas = ExtResource("5_v55nu")
+region = Rect2(768, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cpfq2"]
+atlas = ExtResource("5_v55nu")
+region = Rect2(0, 500, 300, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmwn2"]
+atlas = ExtResource("5_v55nu")
+region = Rect2(300, 500, 300, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_befb7"]
+atlas = ExtResource("5_v55nu")
+region = Rect2(600, 500, 300, 500)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0akm0"]
 atlas = ExtResource("3_efas8")
@@ -342,6 +371,32 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_ry0o3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ll5i0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hf31a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swsnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cpfq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmwn2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_befb7")
+}],
+"loop": 0,
+"name": &"muriendo",
+"speed": 5.0
+}, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0akm0")
 }, {
@@ -407,5 +462,6 @@ texture_filter = 1
 position = Vector2(3.57143, -40.285717)
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_apsbx")
-animation = &"quieto"
-frame_progress = 0.05793443
+animation = &"muriendo"
+frame = 6
+frame_progress = 1.0
