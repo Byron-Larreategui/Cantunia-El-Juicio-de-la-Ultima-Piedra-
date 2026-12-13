@@ -58,6 +58,7 @@ rotation = 1.5707964
 shape = SubResource("RectangleShape2D_2p6x1")
 
 [node name="WinFinal" type="CanvasLayer" parent="." unique_id=658641181]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="WinFinal" unique_id=1249107183]
 offset_left = -32.0
