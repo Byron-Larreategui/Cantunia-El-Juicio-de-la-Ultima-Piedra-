@@ -53,7 +53,7 @@ func _iniciar_secuencia_final() -> void:
 	if not is_inside_tree():
 		return
 
-	# 4. Desvanece la pantalla y cierra el juego
+	# 4. Desvanece la pantalla y pasa a la escena de Créditos
 	var tween_salida := create_tween()
 	if fondo_final != null:
 		tween_salida.parallel().tween_property(fondo_final, "modulate:a", 0.0, duracion_desvanecer_salida)
@@ -61,7 +61,12 @@ func _iniciar_secuencia_final() -> void:
 		tween_salida.parallel().tween_property(cartel_final, "modulate:a", 0.0, duracion_desvanecer_salida)
 	await tween_salida.finished
 
+	if not is_inside_tree():
+		return
+
 	if win_final != null:
 		win_final.visible = false
 
-	get_tree().quit() 
+	if Global.has_method("completar_nivel"):
+		Global.completar_nivel(3)
+	get_tree().change_scene_to_file("res://escenas/Creditos.tscn")
