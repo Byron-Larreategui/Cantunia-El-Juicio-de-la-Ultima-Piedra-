@@ -64,4 +64,4 @@ func _iniciar_secuencia_final() -> void:
 	if win_final != null:
 		win_final.visible = false
 
-	get_tree().quit()
+	get_tree().quit() d

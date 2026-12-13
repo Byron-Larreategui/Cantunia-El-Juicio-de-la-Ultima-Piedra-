@@ -15,7 +15,7 @@ enum Estado {
 @export var escena_diablito: PackedScene
 @export var cantuna: Node2D
 @export var vida_maxima: int = 100
-@export var danio_por_golpe: int = 25
+@export var danio_por_golpe: int = 5
 @export var cantidad_diablitos: int = 2
 @export var intervalo_entre_diablitos: float = 0.65
 @export var tiempo_esperando: float = 4.0

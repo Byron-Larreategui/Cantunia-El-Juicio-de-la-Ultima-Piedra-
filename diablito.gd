@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var velocidad: float = 220.0
-@export var danio_a_cantuna: int = 15
+@export var danio_a_cantuna: int = 5
 @export var tiempo_vida: float = 5.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
