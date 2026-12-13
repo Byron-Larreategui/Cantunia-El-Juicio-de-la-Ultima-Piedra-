@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://u6svosgmbbn3"]
+
+[ext_resource type="Script" uid="uid://dymcqbx6j4veb" path="res://escenas/canvas_layer.gd" id="1_eko66"]
+[ext_resource type="Texture2D" uid="uid://dy51brlowxtmp" path="res://recursos/viajandoportal.png" id="2_dsdxq"]
+
+[node name="PantallaCargaPortal" type="CanvasLayer" unique_id=886034768]
+layer = 100
+script = ExtResource("1_eko66")
+
+[node name="FondoPortal" type="TextureRect" parent="." unique_id=1259971327]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_dsdxq")
+expand_mode = 1

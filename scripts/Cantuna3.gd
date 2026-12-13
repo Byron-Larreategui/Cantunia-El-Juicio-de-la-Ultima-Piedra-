@@ -16,7 +16,8 @@ var puede_moverse: bool = false
 var esta_muerto: bool = false
 
 @export var vida_maxima: int = 100
-@export var alcance_ataque_diablo: float = 165.0
+@export var alcance_ataque_diablo: float = 190.0
+@export var margen_vertical_diablo: float = 260.0
 @export var tiempo_invulnerable: float = 0.8
 @export var diablo: Node2D
 
@@ -36,14 +37,14 @@ func _ready() -> void:
 	invulnerable = false
 	_tiempo_inicio = 0.5
 	vida_cantuna_cambiada.emit(vida_actual, vida_maxima)
-	animacion.animation_finished.connect(_on_animacion_terminada)
+	if not animacion.animation_finished.is_connected(_on_animacion_terminada):
+		animacion.animation_finished.connect(_on_animacion_terminada)
 	posicion_segura = global_position
 
 func _physics_process(delta: float) -> void:
 	if _tiempo_inicio > 0.0:
 		_tiempo_inicio = maxf(0.0, _tiempo_inicio - delta)
 
-	# 0. Bloqueo total durante muerte
 	if esta_muerto:
 		velocity.x = 0.0
 		if not is_on_floor():
@@ -60,7 +61,6 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	# 1. Ataque con antorcha (Tecla X)
 	if Input.is_key_pressed(KEY_X) and not atacando and not en_escalera:
 		atacando = true
 		_golpe_aplicado_en_ataque = false
@@ -69,7 +69,6 @@ func _physics_process(delta: float) -> void:
 	if atacando:
 		_intentar_golpear_diablo()
 
-	# 2. Movimiento en escaleras vs. gravedad normal
 	if en_escalera:
 		var subir_bajar = Input.get_axis("ui_up", "ui_down")
 		velocity.y = subir_bajar * VELOCIDAD_ESCALERA
@@ -81,7 +80,6 @@ func _physics_process(delta: float) -> void:
 		if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")) and is_on_floor():
 			velocity.y = FUERZA_SALTO
 
-	# 3. Agacharse (reduce la caja o cápsula de colisión a la mitad)
 	var esta_agachado = Input.is_action_pressed("ui_down") and is_on_floor() and not en_escalera and not atacando
 	if colision.shape is RectangleShape2D:
 		if esta_agachado:
@@ -98,7 +96,6 @@ func _physics_process(delta: float) -> void:
 			colision.shape.height = 64
 			colision.position.y = -32
 
-	# 4. Movimiento horizontal y giro visual
 	var direccion = Input.get_axis("ui_left", "ui_right")
 	if not en_escalera:
 		if direccion != 0:
@@ -107,7 +104,6 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0, VELOCIDAD)
 
-	# 5. Selección automática de animación
 	if atacando:
 		pass
 	elif en_escalera:
@@ -128,7 +124,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# 6. Guardar última superficie segura y reaparecer si cae al vacío
 	if is_on_floor() and not estaba_en_suelo:
 		posicion_segura = global_position
 	estaba_en_suelo = is_on_floor()
@@ -138,27 +133,42 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 
 func _intentar_golpear_diablo() -> void:
-	if _golpe_aplicado_en_ataque or diablo == null or esta_muerto:
+	if _golpe_aplicado_en_ataque or esta_muerto:
 		return
 
-	var objetivo_pos := diablo.global_position
-	var anim_diablo := diablo.get_node_or_null("AnimatedSprite2D") as Node2D
-	if anim_diablo != null:
-		objetivo_pos = anim_diablo.global_position
+	if diablo == null:
+		print("Cantuña no tiene asignado el nodo 'diablo' en el Inspector.")
+		return
 
-	var dist_x := absf(global_position.x - objetivo_pos.x)
-	var dist_y := absf(global_position.y - objetivo_pos.y)
+	var dist_x_cuerpo := absf(global_position.x - diablo.global_position.x)
+	var dist_y_cuerpo := absf(global_position.y - diablo.global_position.y)
+
+	var anim_diablo := diablo.get_node_or_null("AnimatedSprite2D") as Node2D
+	var dist_x_sprite := dist_x_cuerpo
+	var dist_y_sprite := dist_y_cuerpo
+	if anim_diablo != null:
+		dist_x_sprite = absf(global_position.x - anim_diablo.global_position.x)
+		dist_y_sprite = absf(global_position.y - anim_diablo.global_position.y)
+
+	var en_rango_x := dist_x_cuerpo <= alcance_ataque_diablo or dist_x_sprite <= alcance_ataque_diablo
+	var en_rango_y := dist_y_cuerpo <= margen_vertical_diablo or dist_y_sprite <= margen_vertical_diablo
+
+	if not (en_rango_x and en_rango_y):
+		return
 
 	var vuln: bool = false
 	if diablo.has_method("esta_vulnerable"):
 		vuln = bool(diablo.call("esta_vulnerable"))
 	elif diablo.get("estado") != null:
-		vuln = int(diablo.get("estado")) == 2 # ESPERANDO
+		vuln = int(diablo.get("estado")) == 2
 
-	if dist_x <= alcance_ataque_diablo and dist_y <= 200.0 and vuln:
-		if diablo.has_method("recibir_golpe_de_cantuna"):
-			_golpe_aplicado_en_ataque = true
-			diablo.call("recibir_golpe_de_cantuna")
+	if not vuln:
+		print("Golpeaste cerca del Diablo, pero aún no está vulnerable (estado: ", diablo.get("estado"), ").")
+		return
+
+	if diablo.has_method("recibir_golpe_de_cantuna"):
+		_golpe_aplicado_en_ataque = true
+		diablo.call("recibir_golpe_de_cantuna")
 
 func recibir_danio(cantidad: int) -> void:
 	if _tiempo_inicio > 0.0 or not puede_moverse:

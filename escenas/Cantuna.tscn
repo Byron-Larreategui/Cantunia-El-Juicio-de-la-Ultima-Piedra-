@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bps1m4m84o61l"]
 
-[ext_resource type="Script" uid="uid://c884dmf0blku6" path="res://scripts/Cantuna.gd" id="1_v7ifc"]
+[ext_resource type="Script" uid="uid://c884dmf0blku6" path="res://scripts/Cantuna1.gd" id="1_v7ifc"]
 [ext_resource type="Texture2D" uid="uid://dhvp2uechjp" path="res://recursos/cantuna/cantuna acciones.png" id="2_fqi66"]
 [ext_resource type="Texture2D" uid="uid://dh12cnxouu4nm" path="res://recursos/cantuna/Cantuna actualizado.png" id="3_efas8"]
 [ext_resource type="Texture2D" uid="uid://ccngf1amjwfrm" path="res://recursos/cantuna/cantuna correr.png" id="4_fqi66"]
@@ -343,7 +343,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_srou3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"daño",
 "speed": 5.0
 }, {
@@ -462,6 +462,4 @@ texture_filter = 1
 position = Vector2(3.57143, -40.285717)
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_apsbx")
-animation = &"muriendo"
-frame = 6
-frame_progress = 1.0
+animation = &"atacar"

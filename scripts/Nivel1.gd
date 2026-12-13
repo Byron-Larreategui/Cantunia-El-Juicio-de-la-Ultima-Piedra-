@@ -90,7 +90,18 @@ func iniciar_dialogo(lineas: Array[String]) -> void:
 	caja_dialogo.visible = true
 
 	cantuna.velocity = Vector2.ZERO
-	cantuna.animacion.play("quieto")
+	var sprite_cantuna: AnimatedSprite2D = cantuna.get("animacion") as AnimatedSprite2D
+	if sprite_cantuna == null:
+		sprite_cantuna = cantuna.get("anim") as AnimatedSprite2D
+	if sprite_cantuna == null:
+		sprite_cantuna = cantuna.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+
+	if sprite_cantuna != null and sprite_cantuna.sprite_frames != null:
+		if sprite_cantuna.sprite_frames.has_animation("quieto"):
+			sprite_cantuna.play("quieto")
+		elif sprite_cantuna.sprite_frames.has_animation("idle"):
+			sprite_cantuna.play("idle")
+
 	cantuna.set_physics_process(false)
 
 	mostrar_linea_actual()

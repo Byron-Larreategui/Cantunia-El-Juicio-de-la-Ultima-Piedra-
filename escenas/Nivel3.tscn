@@ -4,14 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://lla8md2my4ic" path="res://recursos/parkourInfierno.png" id="2_qcc00"]
 [ext_resource type="Texture2D" uid="uid://b2g3mw34dy81o" path="res://recursos/fondo_infierno.jpeg" id="2_quavw"]
 [ext_resource type="Script" uid="uid://gb6l8bq4cred" path="res://escenas/diablo.gd" id="3_7dg6k"]
+[ext_resource type="Texture2D" uid="uid://ctjovrso7ha1x" path="res://recursos/rocasinf.png" id="3_gau8s"]
 [ext_resource type="Texture2D" uid="uid://haq6xact0mc6" path="res://recursos/diablo_animated2.png" id="3_rw6h5"]
 [ext_resource type="PackedScene" uid="uid://b6sl6dpdgjq5s" path="res://escenas/diablito.tscn" id="4_1cc7l"]
+[ext_resource type="Script" uid="uid://cultmwsqbbj8e" path="res://escenas/barrera_mini_obby.gd" id="4_e8p28"]
+[ext_resource type="PackedScene" uid="uid://u6svosgmbbn3" path="res://escenas/PantallaCargaPortal.tscn" id="4_k0nfu"]
 [ext_resource type="Script" uid="uid://wwqdk1rftdfi" path="res://escenas/dialogo_pelea.gd" id="4_rw6h5"]
 [ext_resource type="Texture2D" uid="uid://bu3jdxjnhxtm6" path="res://recursos/diablo_esperando.png" id="5_1cc7l"]
 [ext_resource type="Texture2D" uid="uid://ctws3hy8wmcc2" path="res://recursos/diablo_herido.png" id="6_rg13q"]
 [ext_resource type="Texture2D" uid="uid://bfwfop5tivxan" path="res://recursos/diablo_muerto.png" id="7_qcc00"]
 [ext_resource type="Texture2D" uid="uid://m1b564gsyh30" path="res://recursos/marco_dialogo.jpeg" id="9_4p3ul"]
+[ext_resource type="Script" uid="uid://c4x80dkouw5ir" path="res://scripts/Cantuna3.gd" id="9_wlvnc"]
 [ext_resource type="Script" uid="uid://c5qi7klikh3t3" path="res://escenas/hud_vida.gd" id="11_rg13q"]
+[ext_resource type="Script" uid="uid://da6lf0cgiqt2y" path="res://escenas/portal_mundo_normal.gd" id="15_k0nfu"]
+[ext_resource type="Texture2D" uid="uid://yhcgv840k6r3" path="res://recursos/portal.png" id="16_wlvnc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fodwh"]
 size = Vector2(728.6757, 129.41037)
@@ -69,6 +75,56 @@ size = Vector2(115.53296, 19.94175)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_fodwh"]
 a = Vector2(436.97266, -160.31067)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_2p6x1"]
+a = Vector2(38.233154, -56.660446)
+b = Vector2(27.66919, -35.27762)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu210"]
+atlas = ExtResource("16_wlvnc")
+region = Rect2(0, 0, 256, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51aed"]
+atlas = ExtResource("16_wlvnc")
+region = Rect2(256, 0, 256, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6tpc"]
+atlas = ExtResource("16_wlvnc")
+region = Rect2(512, 0, 256, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ep2yd"]
+atlas = ExtResource("16_wlvnc")
+region = Rect2(768, 0, 256, 341)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fodwh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fu210")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51aed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6tpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ep2yd")
+}],
+"loop": 1,
+"name": &"portal",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fodwh"]
+radius = 53.851646
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_k7y60"]
+a = Vector2(-498, 511.99997)
+b = Vector2(-498, -495.94424)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4iw8"]
+size = Vector2(28.5, 701)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hx31m"]
 atlas = ExtResource("3_rw6h5")
@@ -457,9 +513,72 @@ position = Vector2(-413.06287, 151.61165)
 scale = Vector2(1.0000001, 1)
 shape = SubResource("SegmentShape2D_fodwh")
 
+[node name="CollisionShape2D19" type="CollisionShape2D" parent="fondoParkour/StaticBody2D" unique_id=391248810]
+shape = SubResource("SegmentShape2D_2p6x1")
+
+[node name="PortalMundoNormal" type="Area2D" parent="." unique_id=451832036 node_paths=PackedStringArray("hud_vida")]
+script = ExtResource("15_k0nfu")
+escena_mundo_normal = "uid://cik3sgm308efa"
+escena_pantalla_carga = ExtResource("4_k0nfu")
+hud_vida = NodePath("../HUDVida")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PortalMundoNormal" unique_id=105741147]
+position = Vector2(2381.5, 48.773438)
+scale = Vector2(0.71484333, 0.5265305)
+sprite_frames = SubResource("SpriteFrames_fodwh")
+animation = &"portal"
+frame_progress = 0.89384836
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PortalMundoNormal" unique_id=1450221280]
+position = Vector2(2381, 56)
+shape = SubResource("CircleShape2D_fodwh")
+
+[node name="techoinf" type="Sprite2D" parent="." unique_id=388540554]
+position = Vector2(1530, -655)
+texture = ExtResource("3_gau8s")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="techoinf" unique_id=930615615]
+
+[node name="techoinf2" type="Sprite2D" parent="." unique_id=1332665659]
+position = Vector2(2554, -655)
+texture = ExtResource("3_gau8s")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="techoinf2" unique_id=894720548]
+
+[node name="techoinf3" type="Sprite2D" parent="." unique_id=1331620511]
+position = Vector2(2984, 285.5)
+scale = Vector2(1, 0.8408203)
+texture = ExtResource("3_gau8s")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="techoinf3" unique_id=370707908]
+position = Vector2(-45, 20.813007)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="techoinf3/StaticBody2D" unique_id=914400902]
+position = Vector2(35, -24.975609)
+shape = SubResource("SegmentShape2D_k7y60")
+
+[node name="BarreraMiniObby" type="Node2D" parent="." unique_id=827600815 node_paths=PackedStringArray("hud_vida", "diablo")]
+script = ExtResource("4_e8p28")
+hud_vida = NodePath("../HUDVida")
+diablo = NodePath("../Diablo")
+metadata/_edit_lock_ = true
+
+[node name="MuroInvisible" type="StaticBody2D" parent="BarreraMiniObby" unique_id=1535306820]
+position = Vector2(1025, 394)
+
+[node name="ColisionMuro" type="CollisionShape2D" parent="BarreraMiniObby/MuroInvisible" unique_id=1270943660]
+position = Vector2(11.75, -33)
+shape = SubResource("RectangleShape2D_e4iw8")
+
 [node name="Cantuna" parent="." unique_id=1008377356 node_paths=PackedStringArray("diablo") groups=["Cantuna"] instance=ExtResource("2_5qqb4")]
 position = Vector2(291.99997, 532)
-tiempo_invulnerable = 0.3
+script = ExtResource("9_wlvnc")
+alcance_ataque_diablo = 190.0
+margen_vertical_diablo = 260.0
+tiempo_invulnerable = 0.8
 diablo = NodePath("../Diablo")
 
 [node name="Camera2D2" type="Camera2D" parent="Cantuna" unique_id=1998986596]
@@ -471,14 +590,15 @@ limit_bottom = 654
 position_smoothing_enabled = true
 
 [node name="Diablo" type="CharacterBody2D" parent="." unique_id=2037521360 node_paths=PackedStringArray("cantuna", "punto_spawn")]
-position = Vector2(159, 93)
+position = Vector2(782, 480)
 script = ExtResource("3_7dg6k")
 escena_diablito = ExtResource("4_1cc7l")
 cantuna = NodePath("../Cantuna")
 punto_spawn = NodePath("PuntoSpawn")
+invertir_mirada = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Diablo" unique_id=530043657]
-position = Vector2(646, 391)
+scale = Vector2(1, 1.4166667)
 sprite_frames = SubResource("SpriteFrames_2p6x1")
 animation = &"muriendo"
 frame = 3
@@ -486,11 +606,9 @@ frame_progress = 1.0
 flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Diablo" unique_id=1704988524]
-position = Vector2(637, 388)
 shape = SubResource("CapsuleShape2D_fodwh")
 
 [node name="PuntoSpawn" type="Marker2D" parent="Diablo" unique_id=906207487]
-position = Vector2(634, 391)
 
 [node name="DialogoPelea" type="CanvasLayer" parent="." unique_id=1828621258]
 script = ExtResource("4_rw6h5")
@@ -569,38 +687,50 @@ text = "¡ATACAR AHORA!"
 
 [node name="PanelDerrota" type="ColorRect" parent="HUDVida" unique_id=1476219124]
 visible = false
-offset_left = -48.0
-offset_right = 1183.0
-offset_bottom = 707.0
+offset_left = -54.0
+offset_top = 9.0
+offset_right = 1177.0
+offset_bottom = 716.0
 color = Color(0.5529412, 0, 0.03529412, 0.78431374)
 
 [node name="Label" type="Label" parent="HUDVida/PanelDerrota" unique_id=555953598]
 layout_mode = 0
-offset_left = 73.0
-offset_top = 320.0
-offset_right = 1240.0
-offset_bottom = 394.0
+offset_left = 106.0
+offset_top = 215.0
+offset_right = 1273.0
+offset_bottom = 289.0
 theme_override_font_sizes/font_size = 40
 text = "El diablo ganó, ahora el alma de Cantuña le pertenece"
 
+[node name="BotonReintentar" type="Button" parent="HUDVida/PanelDerrota" unique_id=1397547264]
+layout_mode = 0
+offset_left = 458.0
+offset_top = 410.0
+offset_right = 801.0
+offset_bottom = 492.0
+theme_override_font_sizes/font_size = 25
+text = "¿Deseas reintentar el nivel?"
+
 [node name="PanelVictoria" type="ColorRect" parent="HUDVida" unique_id=1148830583]
+visible = false
 modulate = Color(0.30588236, 0.8156863, 0.21960784, 0.7647059)
 offset_left = -59.0
-offset_top = 7.0
+offset_top = 1.0
 offset_right = 1162.0
-offset_bottom = 707.0
+offset_bottom = 710.0
 
 [node name="LabelVictoria" type="Label" parent="HUDVida/PanelVictoria" unique_id=1688885539]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 82.0
-offset_top = 266.0
-offset_right = 1062.0
-offset_bottom = 395.0
+offset_left = 299.0
+offset_top = 267.0
+offset_right = 1279.0
+offset_bottom = 396.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "Ganaste!, haz vencido al diablo
   ahora escapa del infierno y vuelve al mundo"
 
+[connection signal="body_entered" from="PortalMundoNormal" to="PortalMundoNormal" method="_on_body_entered"]
 [connection signal="dialogo_terminado" from="DialogoPelea" to="Cantuna" method="_on_dialogo_pelea_dialogo_terminado"]
 [connection signal="dialogo_terminado" from="DialogoPelea" to="Diablo" method="_on_dialogo_pelea_dialogo_terminado"]

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cik3sgm308efa"]
+
+[ext_resource type="Script" uid="uid://uanmhha2koyh" path="res://escenas/mundo_normal.gd" id="1_1vk82"]
+[ext_resource type="Texture2D" uid="uid://dajynkj3nnf56" path="res://recursos/MundoNormal.png" id="1_ft8gk"]
+[ext_resource type="PackedScene" uid="uid://bps1m4m84o61l" path="res://escenas/Cantuna.tscn" id="2_grhp1"]
+[ext_resource type="Texture2D" uid="uid://jbn2hee3nuh2" path="res://recursos/pueblo.png" id="3_jlqbd"]
+[ext_resource type="Texture2D" uid="uid://cm5quwwoqqxrh" path="res://recursos/win.png" id="5_h024b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fodwh"]
+size = Vector2(1021.3782, 60.177948)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k7y60"]
+size = Vector2(337, 44.152283)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2p6x1"]
+size = Vector2(530.8085, 20)
+
+[node name="MundoNormal" type="Node2D" unique_id=1232576878]
+script = ExtResource("1_1vk82")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1970602528]
+position = Vector2(549, 288)
+scale = Vector2(1.1220703, 0.7792969)
+texture = ExtResource("1_ft8gk")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=238631036]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=253741035]
+position = Vector2(-2.2758484, 485.76065)
+shape = SubResource("RectangleShape2D_fodwh")
+
+[node name="Cantuna" parent="." unique_id=1008377356 instance=ExtResource("2_grhp1")]
+position = Vector2(41, 622)
+scale = Vector2(1.561328, 1.0910156)
+
+[node name="Camera2D2" type="Camera2D" parent="Cantuna" unique_id=1893022400]
+position = Vector2(-38, -1314)
+limit_left = 0
+limit_top = 86
+limit_right = 550
+limit_bottom = 736
+position_smoothing_enabled = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=670520567]
+position = Vector2(1633, 337.75003)
+scale = Vector2(1, 0.87841797)
+texture = ExtResource("3_jlqbd")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D2" unique_id=794194475]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=997400927]
+position = Vector2(-356, 373.68314)
+shape = SubResource("RectangleShape2D_k7y60")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=486985482]
+position = Vector2(-506, 88.09683)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_2p6x1")
+
+[node name="WinFinal" type="CanvasLayer" parent="." unique_id=658641181]
+
+[node name="ColorRect" type="ColorRect" parent="WinFinal" unique_id=1249107183]
+offset_left = -32.0
+offset_top = -110.0
+offset_right = 2155.0
+offset_bottom = 693.0
+color = Color(0.74194187, 0.42215052, 0.68588376, 0.7294118)
+
+[node name="TextureRect" type="TextureRect" parent="WinFinal" unique_id=303404311]
+offset_left = 288.0
+offset_top = 92.0
+offset_right = 823.0
+offset_bottom = 567.0
+texture = ExtResource("5_h024b")
+expand_mode = 1
