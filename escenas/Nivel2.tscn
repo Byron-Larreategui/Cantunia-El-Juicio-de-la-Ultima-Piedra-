@@ -4,10 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://bntxefwxlpqwe" path="res://recursos/Atrio_construccion.jpeg" id="2_g5gu4"]
 [ext_resource type="Texture2D" uid="uid://cn6tfcvoofq30" path="res://recursos/Bloque.png" id="3_1dcuj"]
 [ext_resource type="Texture2D" uid="uid://bxd7r7kvad7u0" path="res://recursos/tiles_nivel1.png.png" id="4_4wq06"]
+[ext_resource type="Texture2D" uid="uid://df2ar28h4hopg" path="res://recursos/continuaciom.png" id="4_ngwir"]
 [ext_resource type="Script" uid="uid://do43miwkqs1r2" path="res://scripts/Cantuna2.gd" id="5_lbb4t"]
 [ext_resource type="PackedScene" uid="uid://84j6sbtarhw8" path="res://escenas/Diablitos2.tscn" id="6_iefqo"]
 [ext_resource type="PackedScene" uid="uid://bps1m4m84o61l" path="res://escenas/Cantuna.tscn" id="7_vt0xl"]
 [ext_resource type="Texture2D" uid="uid://m1b564gsyh30" path="res://recursos/marco_dialogo.jpeg" id="9_vp5pu"]
+[ext_resource type="AudioStream" uid="uid://dpdhmkp6vq5yu" path="res://recursos/audios/AudioFondo.mp3" id="10_xfday"]
+[ext_resource type="Texture2D" uid="uid://h184l5wgeqho" path="res://recursos/FondoCielo.png" id="12_g5gu4"]
 [ext_resource type="AudioStream" uid="uid://dwdewojow2xu7" path="res://recursos/audios/dialogos.mp3" id="13_6d48r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbb4t"]
@@ -12636,6 +12639,10 @@ position = Vector2(3833.9998, 146)
 scale = Vector2(0.050781507, 0.031494223)
 texture = ExtResource("3_1dcuj")
 
+[node name="fondo" type="Sprite2D" parent="." unique_id=505645258]
+position = Vector2(4608, 48)
+texture = ExtResource("4_ngwir")
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=559924357]
 position = Vector2(1514, 314)
 scale = Vector2(0.27999952, 0.27999997)
@@ -12731,3 +12738,29 @@ text = "▼"
 
 [node name="AudioDialogo" type="AudioStreamPlayer" parent="." unique_id=1776601144]
 stream = ExtResource("13_6d48r")
+volume_db = -10.0
+
+[node name="AudioFondo" type="AudioStreamPlayer" parent="." unique_id=1173607597]
+stream = ExtResource("10_xfday")
+volume_db = 2.0
+autoplay = true
+
+[node name="FondoCielo" type="Sprite2D" parent="." unique_id=1398201057]
+position = Vector2(496, -973)
+texture = ExtResource("12_g5gu4")
+
+[node name="FondoCielo" type="Sprite2D" parent="FondoCielo" unique_id=233772525]
+position = Vector2(1021, 0)
+texture = ExtResource("12_g5gu4")
+
+[node name="FondoCielo" type="Sprite2D" parent="FondoCielo/FondoCielo" unique_id=538225565]
+position = Vector2(1024, 0)
+texture = ExtResource("12_g5gu4")
+
+[node name="FondoCielo" type="Sprite2D" parent="FondoCielo/FondoCielo/FondoCielo" unique_id=1347933177]
+position = Vector2(1024, 0)
+texture = ExtResource("12_g5gu4")
+
+[node name="FondoCielo" type="Sprite2D" parent="FondoCielo/FondoCielo/FondoCielo/FondoCielo" unique_id=796985226]
+position = Vector2(1024, 0)
+texture = ExtResource("12_g5gu4")

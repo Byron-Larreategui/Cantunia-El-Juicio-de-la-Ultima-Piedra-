@@ -19,6 +19,7 @@ enum Estado {
 @export var cantidad_diablitos: int = 2
 @export var intervalo_entre_diablitos: float = 0.65
 @export var tiempo_esperando: float = 4.0
+@export var tiempo_respaldo_muerte: float = 1.2
 @export var punto_spawn: Marker2D
 @export var invertir_mirada: bool = false
 @export var sprite_mira_izquierda_por_defecto: bool = true
@@ -28,14 +29,18 @@ var vida_actual: int = 0
 var esta_muerto: bool = false
 var _ciclo_activo: bool = false
 var _cantuna_ya_golpeo_en_espera: bool = false
+var _muerte_finalizada: bool = false
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var audio_ataque: AudioStreamPlayer = get_node_or_null("AudioAtaque") as AudioStreamPlayer
+@onready var audio_muerte: AudioStreamPlayer = get_node_or_null("AudioMuerte") as AudioStreamPlayer
 
 func _ready() -> void:
 	if vida_maxima <= 0:
 		vida_maxima = 100
 	vida_actual = vida_maxima
 	esta_muerto = false
+	_muerte_finalizada = false
 	estado = Estado.DIALOGO
 
 	if anim != null and not anim.animation_finished.is_connected(_on_anim_finished):
@@ -76,8 +81,8 @@ func recibir_golpe_de_cantuna(cantidad: int = -1) -> void:
 		return
 
 	_cantuna_ya_golpeo_en_espera = true
-	var golpe := danio_por_golpe if cantidad <= 0 else cantidad
-	vida_actual = max(0, vida_actual - golpe)
+	var golpe: int = danio_por_golpe if cantidad <= 0 else cantidad
+	vida_actual = maxi(0, vida_actual - golpe)
 	vida_cambiada.emit(vida_actual, vida_maxima)
 	vulnerable_cambiado.emit(false)
 	print("Diablo recibió golpe de Cantuña -> daño:", golpe, " | vida_actual:", vida_actual)
@@ -95,6 +100,7 @@ func _iniciar_ataque() -> void:
 	estado = Estado.ATACANDO
 	_cantuna_ya_golpeo_en_espera = false
 	vulnerable_cambiado.emit(false)
+	_reproducir_audio(audio_ataque)
 	_actualizar_mirada()
 	_reproducir_anim_segura("atacando")
 	_invocar_diablitos()
@@ -103,33 +109,33 @@ func _invocar_diablitos() -> void:
 	if escena_diablito == null or esta_muerto:
 		return
 
-	for i in range(max(1, cantidad_diablitos)):
+	var total_spawn: int = maxi(1, cantidad_diablitos)
+	for i in range(total_spawn):
 		if esta_muerto or estado != Estado.ATACANDO:
 			return
 		_spawnear_un_diablito()
-		if i < cantidad_diablitos - 1:
+		if i < total_spawn - 1:
 			await get_tree().create_timer(intervalo_entre_diablitos).timeout
 
 func _spawnear_un_diablito() -> void:
 	if escena_diablito == null or esta_muerto:
 		return
 
-	var diablito := escena_diablito.instantiate()
-	var origen := punto_spawn.global_position if punto_spawn != null else global_position
+	var diablito: Node = escena_diablito.instantiate()
+	var origen: Vector2 = punto_spawn.global_position if punto_spawn != null else global_position
 
-	var dir_x := -1.0
+	var dir_x: float = -1.0
 	if cantuna != null:
 		dir_x = -1.0 if cantuna.global_position.x < origen.x else 1.0
 
 	if diablito.has_method("configurar_direccion"):
-		diablito.configurar_direccion(dir_x)
+		diablito.call("configurar_direccion", dir_x)
 	elif diablito.has_method("configurar_objetivo"):
-		diablito.configurar_objetivo(cantuna, dir_x)
+		diablito.call("configurar_objetivo", cantuna, dir_x)
 
-	if diablito is Node:
-		(diablito as Node).add_to_group("diablitos")
+	diablito.add_to_group("diablitos")
 
-	var padre := get_parent() if get_parent() != null else self
+	var padre: Node = get_parent() if get_parent() != null else self
 	padre.add_child(diablito)
 
 	if diablito is Node2D:
@@ -159,7 +165,24 @@ func _morir() -> void:
 	_ciclo_activo = false
 	estado = Estado.MURIENDO
 	vulnerable_cambiado.emit(false)
+	_reproducir_audio(audio_muerte)
 	_reproducir_anim_segura("muriendo")
+
+	await get_tree().create_timer(tiempo_respaldo_muerte).timeout
+	if is_inside_tree() and esta_muerto:
+		_finalizar_muerte()
+
+func _finalizar_muerte() -> void:
+	if _muerte_finalizada or not is_inside_tree():
+		return
+	_muerte_finalizada = true
+	get_tree().call_group("diablitos", "queue_free")
+	diablo_derrotado.emit()
+	queue_free()
+
+func _reproducir_audio(reproductor: AudioStreamPlayer) -> void:
+	if reproductor != null and reproductor.stream != null:
+		reproductor.play()
 
 func _on_anim_finished() -> void:
 	if anim == null:
@@ -170,9 +193,7 @@ func _on_anim_finished() -> void:
 	elif anim.animation == "herido" and estado == Estado.HERIDO and not esta_muerto:
 		_iniciar_ataque()
 	elif anim.animation == "muriendo" and esta_muerto:
-		get_tree().call_group("diablitos", "queue_free")
-		diablo_derrotado.emit()
-		queue_free()
+		_finalizar_muerte()
 
 func _reproducir_anim_segura(nombre_anim: String) -> void:
 	if anim == null or anim.sprite_frames == null:

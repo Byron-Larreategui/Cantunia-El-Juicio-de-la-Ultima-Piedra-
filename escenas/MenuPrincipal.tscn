@@ -71,6 +71,7 @@ text = "Creditos"
 
 [node name="MusicaMenu" type="AudioStreamPlayer" parent="." unique_id=895937835]
 stream = ExtResource("2_3bfcq")
+volume_db = -3.0
 autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/BtnJugar" to="." method="_on_btn_jugar_pressed"]
