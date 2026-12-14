@@ -25,6 +25,7 @@ var trepando: bool = false
 var ultimo_punto_seguro: Vector2 = Vector2.ZERO
 var _tiene_punto_seguro: bool = false
 var _token_herido: int = 0
+var _w_presionada_antes: bool = false
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animacion: AnimatedSprite2D = $AnimatedSprite2D
@@ -46,6 +47,10 @@ func _ready() -> void:
 	vida_cantuna_cambiada.emit(vida_actual, vida_maxima)
 
 func _physics_process(delta: float) -> void:
+	var w_actual := Input.is_key_pressed(KEY_W)
+	var salto_w := w_actual and not _w_presionada_antes
+	_w_presionada_antes = w_actual
+
 	if esta_muerto:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -92,7 +97,8 @@ func _physics_process(delta: float) -> void:
 			ultimo_punto_seguro = global_position
 			_tiene_punto_seguro = true
 
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	var quiere_saltar := Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up") or salto_w
+	if quiere_saltar and is_on_floor():
 		velocity.y = fuerza_salto
 		var dir_salto := Input.get_axis("ui_left", "ui_right")
 		if dir_salto != 0.0:

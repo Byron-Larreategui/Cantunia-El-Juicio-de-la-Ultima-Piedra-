@@ -18,6 +18,9 @@
 [ext_resource type="Script" uid="uid://c5qi7klikh3t3" path="res://escenas/hud_vida.gd" id="11_rg13q"]
 [ext_resource type="Script" uid="uid://da6lf0cgiqt2y" path="res://escenas/portal_mundo_normal.gd" id="15_k0nfu"]
 [ext_resource type="Texture2D" uid="uid://yhcgv840k6r3" path="res://recursos/portal.png" id="16_wlvnc"]
+[ext_resource type="Texture2D" uid="uid://psl42xckbbmn" path="res://recursos/AtacarAhora.png" id="19_lw62f"]
+[ext_resource type="Texture2D" uid="uid://daaow4st8vnm6" path="res://recursos/Diablowin.png" id="20_8is05"]
+[ext_resource type="Texture2D" uid="uid://2h6o24gb0uec" path="res://recursos/Cwin.png" id="21_wwbjm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fodwh"]
 size = Vector2(728.6757, 129.41037)
@@ -638,10 +641,8 @@ offset_right = 538.0
 offset_bottom = 140.0
 text = "▼"
 
-[node name="HUDVida" type="CanvasLayer" parent="." unique_id=40990880 node_paths=PackedStringArray("cantuna", "diablo")]
+[node name="HUDVida" type="CanvasLayer" parent="." unique_id=40990880]
 script = ExtResource("11_rg13q")
-cantuna = NodePath("../Cantuna")
-diablo = NodePath("../Diablo")
 
 [node name="BarraVidaCantuna" type="ProgressBar" parent="HUDVida" unique_id=1400805249]
 offset_left = 6.0
@@ -677,13 +678,13 @@ offset_bottom = -8.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_2p6x1")
 text = "Diablo"
 
-[node name="LabelAtacarAhora" type="Label" parent="HUDVida" unique_id=703208154]
-offset_left = 437.0
-offset_top = 117.0
-offset_right = 681.0
-offset_bottom = 159.0
-theme_override_font_sizes/font_size = 30
-text = "¡ATACAR AHORA!"
+[node name="LabelAtacarAhora" type="TextureRect" parent="HUDVida" unique_id=1533525824]
+offset_left = 426.0
+offset_top = 48.0
+offset_right = 727.0
+offset_bottom = 313.0
+texture = ExtResource("19_lw62f")
+expand_mode = 1
 
 [node name="PanelDerrota" type="ColorRect" parent="HUDVida" unique_id=1476219124]
 visible = false
@@ -693,43 +694,41 @@ offset_right = 1177.0
 offset_bottom = 716.0
 color = Color(0.5529412, 0, 0.03529412, 0.78431374)
 
-[node name="Label" type="Label" parent="HUDVida/PanelDerrota" unique_id=555953598]
+[node name="Label" type="TextureRect" parent="HUDVida/PanelDerrota" unique_id=1813347044]
 layout_mode = 0
-offset_left = 106.0
-offset_top = 215.0
-offset_right = 1273.0
-offset_bottom = 289.0
-theme_override_font_sizes/font_size = 40
-text = "El diablo ganó, ahora el alma de Cantuña le pertenece"
+offset_left = 268.0
+offset_top = 8.0
+offset_right = 937.0
+offset_bottom = 539.0
+texture = ExtResource("20_8is05")
+expand_mode = 1
 
 [node name="BotonReintentar" type="Button" parent="HUDVida/PanelDerrota" unique_id=1397547264]
 layout_mode = 0
-offset_left = 458.0
-offset_top = 410.0
-offset_right = 801.0
-offset_bottom = 492.0
+offset_left = 419.0
+offset_top = 486.0
+offset_right = 762.0
+offset_bottom = 568.0
 theme_override_font_sizes/font_size = 25
 text = "¿Deseas reintentar el nivel?"
 
 [node name="PanelVictoria" type="ColorRect" parent="HUDVida" unique_id=1148830583]
 visible = false
-modulate = Color(0.30588236, 0.8156863, 0.21960784, 0.7647059)
 offset_left = -59.0
 offset_top = 1.0
 offset_right = 1162.0
 offset_bottom = 710.0
+color = Color(0.5047057, 0.91114837, 0.19467047, 0.59607846)
 
-[node name="LabelVictoria" type="Label" parent="HUDVida/PanelVictoria" unique_id=1688885539]
+[node name="LabelVictoria" type="TextureRect" parent="HUDVida/PanelVictoria" unique_id=985278154]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 299.0
-offset_top = 267.0
-offset_right = 1279.0
-offset_bottom = 396.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-text = "Ganaste!, haz vencido al diablo
-  ahora escapa del infierno y vuelve al mundo"
+offset_left = 250.0
+offset_top = -40.0
+offset_right = 992.0
+offset_bottom = 595.0
+texture = ExtResource("21_wwbjm")
+expand_mode = 1
 
 [connection signal="body_entered" from="PortalMundoNormal" to="PortalMundoNormal" method="_on_body_entered"]
 [connection signal="dialogo_terminado" from="DialogoPelea" to="Cantuna" method="_on_dialogo_pelea_dialogo_terminado"]

@@ -8,9 +8,9 @@ extends Control
 # 2. Al abrir esta pantalla, desactiva los niveles aún no alcanzados
 func _ready() -> void:
 	if Global.nivel_desbloqueado < 2:
-		btn_nivel_2.disabled = true
+		btn_nivel_2.disabled = false
 	if Global.nivel_desbloqueado < 3:
-		btn_nivel_3.disabled = true
+		btn_nivel_3.disabled = false
 
 func _on_btn_nivel_1_pressed() -> void:
 	get_tree().change_scene_to_file("res://escenas/Nivel1.tscn")
