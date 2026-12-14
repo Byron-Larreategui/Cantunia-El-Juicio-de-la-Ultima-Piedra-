@@ -17,10 +17,14 @@
 [ext_resource type="Script" uid="uid://c4x80dkouw5ir" path="res://scripts/Cantuna3.gd" id="9_wlvnc"]
 [ext_resource type="Script" uid="uid://c5qi7klikh3t3" path="res://escenas/hud_vida.gd" id="11_rg13q"]
 [ext_resource type="Script" uid="uid://da6lf0cgiqt2y" path="res://escenas/portal_mundo_normal.gd" id="15_k0nfu"]
+[ext_resource type="AudioStream" uid="uid://cmdka2ymrcnfv" path="res://recursos/audios/Sci Fi Lasers Weapon EC 06.mp3" id="16_7mo3s"]
 [ext_resource type="Texture2D" uid="uid://yhcgv840k6r3" path="res://recursos/portal.png" id="16_wlvnc"]
+[ext_resource type="AudioStream" uid="uid://cn7jic4k0cda1" path="res://recursos/audios/Synth Sweep EC0-10.mp3" id="17_5etck"]
+[ext_resource type="AudioStream" uid="uid://dwdewojow2xu7" path="res://recursos/audios/dialogos.mp3" id="18_8is05"]
 [ext_resource type="Texture2D" uid="uid://psl42xckbbmn" path="res://recursos/AtacarAhora.png" id="19_lw62f"]
 [ext_resource type="Texture2D" uid="uid://daaow4st8vnm6" path="res://recursos/Diablowin.png" id="20_8is05"]
 [ext_resource type="Texture2D" uid="uid://2h6o24gb0uec" path="res://recursos/Cwin.png" id="21_wwbjm"]
+[ext_resource type="AudioStream" uid="uid://dpdhmkp6vq5yu" path="res://recursos/audios/AudioFondo.mp3" id="25_5etck"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fodwh"]
 size = Vector2(728.6757, 129.41037)
@@ -613,6 +617,14 @@ shape = SubResource("CapsuleShape2D_fodwh")
 
 [node name="PuntoSpawn" type="Marker2D" parent="Diablo" unique_id=906207487]
 
+[node name="AudioAtaque" type="AudioStreamPlayer" parent="Diablo" unique_id=103847561]
+stream = ExtResource("16_7mo3s")
+volume_db = -5.0
+
+[node name="AudioMuerte" type="AudioStreamPlayer" parent="Diablo" unique_id=1389400985]
+stream = ExtResource("17_5etck")
+volume_db = -5.0
+
 [node name="DialogoPelea" type="CanvasLayer" parent="." unique_id=1828621258]
 script = ExtResource("4_rw6h5")
 
@@ -640,6 +652,10 @@ offset_top = 104.0
 offset_right = 538.0
 offset_bottom = 140.0
 text = "▼"
+
+[node name="AudioDialogoPelea" type="AudioStreamPlayer" parent="DialogoPelea" unique_id=159842343]
+stream = ExtResource("18_8is05")
+volume_db = -5.0
 
 [node name="HUDVida" type="CanvasLayer" parent="." unique_id=40990880]
 script = ExtResource("11_rg13q")
@@ -729,6 +745,11 @@ offset_right = 992.0
 offset_bottom = 595.0
 texture = ExtResource("21_wwbjm")
 expand_mode = 1
+
+[node name="AudioFondo" type="AudioStreamPlayer" parent="." unique_id=857749842]
+stream = ExtResource("25_5etck")
+volume_db = 2.0
+autoplay = true
 
 [connection signal="body_entered" from="PortalMundoNormal" to="PortalMundoNormal" method="_on_body_entered"]
 [connection signal="dialogo_terminado" from="DialogoPelea" to="Cantuna" method="_on_dialogo_pelea_dialogo_terminado"]

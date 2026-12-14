@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bps1m4m84o61l" path="res://escenas/Cantuna.tscn" id="2_grhp1"]
 [ext_resource type="Texture2D" uid="uid://jbn2hee3nuh2" path="res://recursos/pueblo.png" id="3_jlqbd"]
 [ext_resource type="Texture2D" uid="uid://cm5quwwoqqxrh" path="res://recursos/win.png" id="5_h024b"]
+[ext_resource type="AudioStream" uid="uid://dpdhmkp6vq5yu" path="res://recursos/audios/AudioFondo.mp3" id="6_h024b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fodwh"]
 size = Vector2(1021.3782, 60.177948)
@@ -74,3 +75,7 @@ offset_right = 823.0
 offset_bottom = 567.0
 texture = ExtResource("5_h024b")
 expand_mode = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=662379794]
+stream = ExtResource("6_h024b")
+autoplay = true

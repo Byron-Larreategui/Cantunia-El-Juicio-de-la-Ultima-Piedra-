@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cn7jic4k0cda1"
+path="res://.godot/imported/Synth Sweep EC0-10.mp3-8abd3aaedff03dfe8a09336489c487bb.mp3str"
+
+[deps]
+
+source_file="res://recursos/audios/Synth Sweep EC0-10.mp3"
+dest_files=["res://.godot/imported/Synth Sweep EC0-10.mp3-8abd3aaedff03dfe8a09336489c487bb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
