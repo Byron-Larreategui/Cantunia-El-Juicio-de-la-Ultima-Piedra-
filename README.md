@@ -13,11 +13,13 @@ https://byron-larreategui.github.io/Cantunia-El-Juicio-de-la-Ultima-Piedra-/
 - Sebastián Balón (@Stevapk24-prog)
 
 ## Controles
-- Moverse: Flechas / A y D
-- Saltar: Espacio / W
-- Interactuar / Avanzar diálogo: E / Enter
+- **Moverse:** Flechas / `A` y `D`
+- **Saltar:** `Espacio` / `W` / `Flecha arriba`
+- **Atacar:** `X` / Clic izquierdo
+- **Interactuar / Avanzar diálogo:** `E` / `Enter` / `Espacio`
 
 ## Créditos y licencias
-- **Gráficos, sprites y escenarios:** Arte pixel art original generado con inteligencia artificial (Google Gemini) y editado/adaptado por el equipo para este proyecto.
 - **Motor de desarrollo:** Godot Engine 4 (Licencia MIT).
-- **Audio y música:** Pendiente de integrar para la entrega final.
+- **Gráficos, sprites y escenarios:** Recursos gráficos *pixel art* generados con inteligencia artificial (Google Gemini) y editados/adaptados por el equipo para este proyecto.
+- **Música de fondo (Menú):** *Tu Partida* — Grupo Yanandy (Pacha Guillin), fragmento 0:27–0:38 repetido en bucle y con edición de audio.
+- **Sonido de diálogo:** Creación propia a partir de [Bfxr](https://www.bfxr.net/).
