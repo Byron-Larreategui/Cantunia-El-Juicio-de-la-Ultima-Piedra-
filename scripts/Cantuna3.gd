@@ -4,7 +4,7 @@ signal vida_cantuna_cambiada(vida_actual: int, vida_maxima: int)
 signal cantuna_derrotado
 
 const VELOCIDAD = 320.0
-const FUERZA_SALTO = -460.0
+const FUERZA_SALTO = -580.0
 const VELOCIDAD_ESCALERA = 200.0
 const GRAVEDAD = 980.0
 
@@ -39,7 +39,18 @@ func _ready() -> void:
 	vida_cantuna_cambiada.emit(vida_actual, vida_maxima)
 	if not animacion.animation_finished.is_connected(_on_animacion_terminada):
 		animacion.animation_finished.connect(_on_animacion_terminada)
+	if diablo == null:
+		diablo = _buscar_diablo()
 	posicion_segura = global_position
+
+func _buscar_diablo() -> Node2D:
+	var raiz := get_tree().current_scene
+	if raiz == null:
+		return null
+	for nodo in raiz.find_children("*", "", true, false):
+		if nodo is Node2D and nodo.has_method("recibir_golpe_de_cantuna"):
+			return nodo
+	return null
 
 func _physics_process(delta: float) -> void:
 	if _tiempo_inicio > 0.0:
@@ -137,6 +148,8 @@ func _intentar_golpear_diablo() -> void:
 		return
 
 	if diablo == null:
+		diablo = _buscar_diablo()
+	if diablo == null:
 		print("Cantuña no tiene asignado el nodo 'diablo' en el Inspector.")
 		return
 
@@ -217,4 +230,3 @@ func _on_animacion_terminada() -> void:
 func _on_dialogo_pelea_dialogo_terminado() -> void:
 	if not esta_muerto:
 		puede_moverse = true
-		
