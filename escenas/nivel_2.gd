@@ -36,6 +36,7 @@ var zona_1_vista: bool = false
 var zona_2_vista: bool = false
 var nivel_completado: bool = false
 var diablitos_vivos: int = 0
+var diablitos_eliminados: Array[Node] = []
 
 @onready var cantuna: CharacterBody2D = get_node_or_null("Cantuna")
 @onready var camara: Camera2D = get_node_or_null("Cantuna/Camera2D2")
@@ -118,8 +119,18 @@ func _conectar_zonas() -> void:
 	if zona_final_2 != null and not zona_final_2.body_entered.is_connected(_al_entrar_zona_final.bind(zona_final_2)):
 		zona_final_2.body_entered.connect(_al_entrar_zona_final.bind(zona_final_2))
 
-func _al_eliminar_diablito(_nodo: Node) -> void:
+func _al_eliminar_diablito(nodo: Node) -> void:
+	if nodo != null and not diablitos_eliminados.has(nodo):
+		diablitos_eliminados.append(nodo)
 	diablitos_vivos = max(0, diablitos_vivos - 1)
+
+func _pausar_diablitos(pausar: bool) -> void:
+	for d in [diablito_1, diablito_2]:
+		if is_instance_valid(d) and not diablitos_eliminados.has(d):
+			if pausar and "velocity" in d:
+				d.velocity = Vector2.ZERO
+			d.set_physics_process(not pausar)
+			d.set_process(not pausar)
 
 func _al_entrar_zona_1(cuerpo: Node2D) -> void:
 	if cuerpo != cantuna or zona_1_vista:
@@ -194,6 +205,7 @@ func iniciar_dialogo(lineas: Array[String]) -> void:
 		else:
 			cantuna.set_physics_process(false)
 
+	_pausar_diablitos(true)
 	_mostrar_linea_actual()
 
 func _mostrar_linea_actual() -> void:
@@ -227,11 +239,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 			if dialogos_actuales == dialogos_bloque_conseguido:
 				_completar_y_volver_selector()
-			elif cantuna != null:
-				if cantuna.has_method("desbloquear_movimiento"):
-					cantuna.desbloquear_movimiento()
-				else:
-					cantuna.set_physics_process(true)
+			else:
+				_pausar_diablitos(false)
+				if cantuna != null:
+					if cantuna.has_method("desbloquear_movimiento"):
+						cantuna.desbloquear_movimiento()
+					else:
+						cantuna.set_physics_process(true)
 
 func _completar_y_volver_selector() -> void:
 	var global_nodo: Node = null

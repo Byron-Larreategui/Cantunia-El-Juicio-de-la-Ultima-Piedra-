@@ -12645,11 +12645,12 @@ tile_set = SubResource("TileSet_h4t55")
 [node name="Cantuna" parent="." unique_id=1008377356 instance=ExtResource("7_vt0xl")]
 position = Vector2(64, 534)
 script = ExtResource("5_lbb4t")
+fuerza_salto = -680.0
 habilitar_combate_diablitos = true
 rebote_pisoton = -420.0
 duracion_noqueo = 3.5
-alcance_golpe_sin_area = 85.0
-duracion_golpe = 0.22
+alcance_golpe_sin_area = 220.0
+duracion_golpe = 0.25
 
 [node name="Camera2D2" type="Camera2D" parent="Cantuna" unique_id=1998986596]
 position = Vector2(-38, -1314)
@@ -12659,13 +12660,15 @@ limit_right = 550
 limit_bottom = 736
 position_smoothing_enabled = true
 
-[node name="Diablito 1" parent="Cantuna" unique_id=2108599009 instance=ExtResource("6_iefqo")]
-position = Vector2(955.7143, -45.714283)
-scale = Vector2(-0.7714357, 0.8857142)
+[node name="Diablito 1" parent="." unique_id=2108599009 instance=ExtResource("6_iefqo")]
+position = Vector2(1402, 470)
+rotation = 3.1415927
+scale = Vector2(1.0800099, -1.2399998)
 
-[node name="Diablito 2" parent="Cantuna" unique_id=988173620 instance=ExtResource("6_iefqo")]
-position = Vector2(492.85715, -47.857143)
-scale = Vector2(-0.7802502, 0.8940587)
+[node name="Diablito 2" parent="." unique_id=988173620 instance=ExtResource("6_iefqo")]
+position = Vector2(754, 467)
+rotation = 3.1415927
+scale = Vector2(1.0923502, -1.2516822)
 
 [node name="Suelo" type="StaticBody2D" parent="." unique_id=354955259]
 
@@ -12673,27 +12676,27 @@ scale = Vector2(-0.7802502, 0.8940587)
 position = Vector2(2035.5, 617.5)
 shape = SubResource("RectangleShape2D_8w0r3")
 
-[node name="Final" type="StaticBody2D" parent="." unique_id=1399266607]
+[node name="Final" type="Area2D" parent="." unique_id=2101147346]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Final" unique_id=1150741336]
 position = Vector2(3833.5, 143.5)
 shape = SubResource("RectangleShape2D_h4t55")
 
-[node name="Combate diablitos" type="StaticBody2D" parent="." unique_id=1426041977]
+[node name="Combate diablitos" type="Area2D" parent="." unique_id=1837833]
 position = Vector2(3833.5, 143.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Combate diablitos" unique_id=671213019]
 position = Vector2(-3153.5, 323.5)
 shape = SubResource("RectangleShape2D_w7mgy")
 
-[node name="C_d2" type="StaticBody2D" parent="." unique_id=604561809]
+[node name="C_d2" type="Area2D" parent="." unique_id=1692409459]
 position = Vector2(3833.5, 143.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="C_d2" unique_id=967197039]
 position = Vector2(-2499.5, 323.5)
 shape = SubResource("RectangleShape2D_4e15o")
 
-[node name="Final2" type="StaticBody2D" parent="." unique_id=742085287]
+[node name="Final2" type="Area2D" parent="." unique_id=288450851]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Final2" unique_id=680893021]
 position = Vector2(4140.625, 115.625)

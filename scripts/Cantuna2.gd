@@ -8,17 +8,17 @@ signal llego_a_zona_victoria(zona)
 
 @export var velocidad: float = 300.0
 @export var velocidad_escalera: float = 180.0
-@export var fuerza_salto: float = -520.0
+@export var fuerza_salto: float = -680.0
 @export var vida_maxima: int = 100
 @export var bloquear_al_inicio: bool = false
 @export var duracion_herido: float = 0.25
 
-# Combate en 2 pasos contra los diablitos en el Nivel 2
+# Combate contra los diablitos en el Nivel 2
 @export var habilitar_combate_diablitos: bool = true
 @export var rebote_pisoton: float = -420.0
 @export var duracion_noqueo: float = 3.5
-@export var alcance_golpe_sin_area: float = 85.0
-@export var duracion_golpe: float = 0.22
+@export var alcance_golpe_sin_area: float = 220.0
+@export var duracion_golpe: float = 0.25
 
 # Reaparición al caer
 @export var reaparecer_al_caer: bool = true
@@ -37,6 +37,8 @@ var ultimo_punto_seguro: Vector2 = Vector2.ZERO
 var _tiene_punto_seguro: bool = false
 var _token_herido: int = 0
 var _token_ataque: int = 0
+var _w_anterior: bool = false
+var _x_anterior: bool = false
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animacion: AnimatedSprite2D = $AnimatedSprite2D
@@ -61,12 +63,22 @@ func _ready() -> void:
 	vida_cantuna_cambiada.emit(vida_actual, vida_maxima)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not habilitar_combate_diablitos or esta_muerto or esta_recibiendo_danio or not puede_moverse:
+	if not habilitar_combate_diablitos or esta_muerto or esta_recibiendo_danio or esta_atacando or not puede_moverse:
 		return
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		_ejecutar_golpe_izquierdo()
+	if event is InputEventMouseButton:
+		var ev_mouse: InputEventMouseButton = event
+		if ev_mouse.pressed and ev_mouse.button_index == MOUSE_BUTTON_LEFT:
+			_ejecutar_golpe_izquierdo()
 
 func _physics_process(delta: float) -> void:
+	var w_actual: bool = Input.is_key_pressed(KEY_W)
+	var w_recien_presionada: bool = w_actual and not _w_anterior
+	_w_anterior = w_actual
+
+	var x_actual: bool = Input.is_key_pressed(KEY_X)
+	var x_recien_presionada: bool = x_actual and not _x_anterior
+	_x_anterior = x_actual
+
 	if esta_muerto:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -82,8 +94,11 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	var input_y := _obtener_eje_vertical()
-	var direccion_x := Input.get_axis("ui_left", "ui_right")
+	if habilitar_combate_diablitos and not esta_recibiendo_danio and not esta_atacando and x_recien_presionada:
+		_ejecutar_golpe_izquierdo()
+
+	var input_y: float = _obtener_eje_vertical()
+	var direccion_x: float = Input.get_axis("ui_left", "ui_right")
 
 	if en_escalera and abs(input_y) > 0.0:
 		trepando = true
@@ -114,9 +129,10 @@ func _physics_process(delta: float) -> void:
 			ultimo_punto_seguro = global_position
 			_tiene_punto_seguro = true
 
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	var quiere_saltar: bool = Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up") or w_recien_presionada
+	if quiere_saltar and is_on_floor():
 		velocity.y = fuerza_salto
-		var dir_salto := Input.get_axis("ui_left", "ui_right")
+		var dir_salto: float = Input.get_axis("ui_left", "ui_right")
 		if dir_salto != 0.0:
 			velocity.x = dir_salto * (velocidad * 1.2)
 
@@ -141,15 +157,15 @@ func _revisar_pisoton_diablitos() -> void:
 		return
 
 	for i in range(get_slide_collision_count()):
-		var col := get_slide_collision(i)
-		var diablito := _resolver_diablito(col.get_collider())
+		var col: KinematicCollision2D = get_slide_collision(i)
+		var diablito: Node = _resolver_diablito(col.get_collider())
 		if diablito == null:
 			continue
 
-		var cayendo_encima := velocity.y > 0.0 and col.get_normal().y < -0.4
+		var cayendo_encima: bool = velocity.y > 0.0 and col.get_normal().y < -0.4
 		if cayendo_encima and diablito.has_method("noquear_momentaneamente"):
-			var ya_noqueado := bool(diablito.get("noqueado")) if "noqueado" in diablito else false
-			var ya_muerto := bool(diablito.get("muerto")) if "muerto" in diablito else false
+			var ya_noqueado: bool = bool(diablito.get("noqueado")) if "noqueado" in diablito else false
+			var ya_muerto: bool = bool(diablito.get("muerto")) if "muerto" in diablito else false
 			if not ya_noqueado and not ya_muerto:
 				diablito.noquear_momentaneamente(duracion_noqueo)
 				velocity.y = rebote_pisoton
@@ -159,43 +175,78 @@ func _revisar_pisoton_diablitos() -> void:
 func _ejecutar_golpe_izquierdo() -> void:
 	esta_atacando = true
 	_token_ataque += 1
-	var token_actual := _token_ataque
-	_reproducir_anim("golpear")
+	var token_actual: int = _token_ataque
+	_reproducir_anim_ataque()
 
-	for diablito in _obtener_diablitos_cercanos():
+	var cercanos: Array[Node] = _obtener_diablitos_cercanos()
+	var lista_anims: PackedStringArray = PackedStringArray()
+	if anim != null and anim.sprite_frames != null:
+		lista_anims = anim.sprite_frames.get_animation_names()
+	print("ATAQUE X | Diablitos cerca: ", cercanos.size(), " | Anims: ", lista_anims)
+
+	for diablito in cercanos:
 		if not is_instance_valid(diablito):
 			continue
-		var ya_noqueado := bool(diablito.get("noqueado")) if "noqueado" in diablito else false
-		var ya_muerto := bool(diablito.get("muerto")) if "muerto" in diablito else false
-		if ya_noqueado and not ya_muerto and diablito.has_method("rematar_o_eliminar"):
-			var golpes_antes := int(diablito.get("golpes")) if "golpes" in diablito else 0
-			var max_golpes := int(diablito.get("golpes_maximos")) if "golpes_maximos" in diablito else 2
+		var ya_noqueado: bool = bool(diablito.get("noqueado")) if "noqueado" in diablito else false
+		var ya_muerto: bool = bool(diablito.get("muerto")) if "muerto" in diablito else false
+		if ya_muerto:
+			continue
+		if not ya_noqueado and diablito.has_method("noquear_momentaneamente"):
+			diablito.noquear_momentaneamente(duracion_noqueo)
+			diablito_noqueado.emit(diablito)
+		elif diablito.has_method("rematar_o_eliminar"):
+			var golpes_antes: int = int(diablito.get("golpes")) if "golpes" in diablito else 0
+			var max_golpes: int = int(diablito.get("golpes_maximos")) if "golpes_maximos" in diablito else 2
 			diablito.rematar_o_eliminar()
 			if golpes_antes + 1 >= max_golpes:
 				diablito_eliminado.emit(diablito)
+		elif diablito.has_method("recibir_danio"):
+			diablito.recibir_danio(50)
 
 	await get_tree().create_timer(duracion_golpe).timeout
 	if token_actual == _token_ataque:
 		esta_atacando = false
 
+func _reproducir_anim_ataque() -> void:
+	if anim == null or anim.sprite_frames == null:
+		return
+	for nombre in ["golpear", "atacar", "ataque", "pegar", "attack", "antorcha"]:
+		if anim.sprite_frames.has_animation(nombre):
+			anim.play(nombre)
+			return
+	for nombre_anim in anim.sprite_frames.get_animation_names():
+		var lower: String = String(nombre_anim).to_lower()
+		if lower.contains("atac") or lower.contains("golp") or lower.contains("peg"):
+			anim.play(nombre_anim)
+			return
+
 func _obtener_diablitos_cercanos() -> Array[Node]:
 	var encontrados: Array[Node] = []
+	var alcance_efectivo: float = maxf(alcance_golpe_sin_area, 220.0)
 
 	if area_golpe != null:
 		for body in area_golpe.get_overlapping_bodies():
-			var d := _resolver_diablito(body)
+			var d: Node = _resolver_diablito(body)
 			if d != null and not encontrados.has(d):
 				encontrados.append(d)
 		for area in area_golpe.get_overlapping_areas():
-			var d := _resolver_diablito(area)
+			var d: Node = _resolver_diablito(area)
 			if d != null and not encontrados.has(d):
 				encontrados.append(d)
-		return encontrados
 
 	for nodo in get_tree().get_nodes_in_group("diablitos"):
 		if nodo is Node2D and is_instance_valid(nodo):
-			if global_position.distance_to((nodo as Node2D).global_position) <= alcance_golpe_sin_area:
-				encontrados.append(nodo)
+			if global_position.distance_to((nodo as Node2D).global_position) <= alcance_efectivo:
+				if not encontrados.has(nodo):
+					encontrados.append(nodo)
+
+	if get_parent() != null:
+		for hijo in get_parent().get_children():
+			if hijo != self and hijo is Node2D and is_instance_valid(hijo):
+				var es_diablito: bool = hijo.is_in_group("diablitos") or hijo.has_method("noquear_momentaneamente") or hijo.has_method("rematar_o_eliminar") or hijo.name.to_lower().contains("diablito")
+				if es_diablito and global_position.distance_to((hijo as Node2D).global_position) <= alcance_efectivo:
+					if not encontrados.has(hijo):
+						encontrados.append(hijo)
 
 	return encontrados
 
@@ -215,11 +266,11 @@ func entrar_zona_victoria(zona: Node = null) -> void:
 	llego_a_zona_victoria.emit(zona)
 
 func _obtener_eje_vertical() -> float:
-	var eje := Input.get_axis("ui_up", "ui_down")
+	var eje: float = Input.get_axis("ui_up", "ui_down")
 	if eje != 0.0:
 		return eje
-	var arriba := 1.0 if Input.is_key_pressed(KEY_W) else 0.0
-	var abajo := 1.0 if Input.is_key_pressed(KEY_S) else 0.0
+	var arriba: float = 1.0 if Input.is_key_pressed(KEY_W) else 0.0
+	var abajo: float = 1.0 if Input.is_key_pressed(KEY_S) else 0.0
 	return abajo - arriba
 
 func entrar_escalera() -> void:
@@ -278,9 +329,10 @@ func _actualizar_animaciones(direccion: float) -> void:
 func _on_anim_finished() -> void:
 	if anim == null:
 		return
-	if anim.animation == "daño":
+	var anim_actual: String = String(anim.animation).to_lower()
+	if anim_actual == "daño" or anim_actual == "dano":
 		esta_recibiendo_danio = false
-	elif anim.animation == "golpear":
+	elif anim_actual.contains("golp") or anim_actual.contains("atac") or anim_actual.contains("peg") or anim_actual == "attack":
 		esta_atacando = false
 
 func recibir_danio(cantidad: int) -> void:
@@ -297,7 +349,7 @@ func recibir_danio(cantidad: int) -> void:
 	esta_atacando = false
 	puede_moverse = true
 	_token_herido += 1
-	var token_actual := _token_herido
+	var token_actual: int = _token_herido
 
 	if anim != null and anim.sprite_frames != null and anim.sprite_frames.has_animation("daño"):
 		anim.play("daño")
