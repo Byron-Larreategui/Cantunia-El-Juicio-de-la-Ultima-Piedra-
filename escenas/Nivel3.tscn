@@ -655,7 +655,7 @@ text = "▼"
 
 [node name="AudioDialogoPelea" type="AudioStreamPlayer" parent="DialogoPelea" unique_id=159842343]
 stream = ExtResource("18_8is05")
-volume_db = -5.0
+volume_db = -10.0
 
 [node name="HUDVida" type="CanvasLayer" parent="." unique_id=40990880]
 script = ExtResource("11_rg13q")
