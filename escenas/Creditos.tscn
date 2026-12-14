@@ -59,7 +59,10 @@ Desarrollado por: Byron Larreategui, Stephanie Franco, Kristel Salazar y Sebasti
 Basado en la leyenda ecuatoriana: Cantuña y el atrio de San Francisco
 Evento: PyWeekend 19na. Edición - ESPOL
 Recursos gráficos: Arte pixel art original generado con IA (Google Gemini) y editado por el equipo
-Motor de desarrollo: Godot Engine 4 (Licencia MIT)"
+Motor de desarrollo: Godot Engine 4 (Licencia MIT)
+Música de fondo (Menú): Tu Partida - Grupo Yanandy (Pacha Guillin), 0:27-0:38 en bucle y editado
+Sonido de diálogo: Creación propia a partir de Bfxr (https://www.bfxr.net/)
+"
 label_settings = SubResource("LabelSettings_k7y60")
 
 [node name="BtnVolver" type="Button" parent="." unique_id=830521222]
